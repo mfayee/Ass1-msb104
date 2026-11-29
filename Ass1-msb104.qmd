@@ -1,7 +1,13 @@
 ---
 title: "Arbeidskrav 1 – msb104"
 subtitle: "Regresjonsanalyse av offentlig FoU i europeiske regioner"
-author: "Ema Mitrovic, Malin Aarhus og Marion Faye Eriksen"
+author: 
+  - name: "Ema Mitrovic"
+    affiliation: HVL
+  - name: "Malin Aarhus"
+    affiliation: HVL
+  - name: "Marion Faye Eriksen"
+    affiliation: HVL
 date: last-modified
 date-format: "dddd D MMM, YYYY"
 
