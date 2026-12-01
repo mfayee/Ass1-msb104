@@ -1,0 +1,12 @@
+---
+title: "ag_comments"
+format: html
+editor: source
+---
+
+- Dokumentet er reproduserbart. Flott
+- Jeg har lagt til forfattere i YAML
+- Så vidt jeg kan se mestrer dere git/Github nå
+- Vær oppmerksom på at det er en feil i variabelen Manuf i datasettet dere bruker. Ble rettet ved en senere oppdatering. Har ingenting å bety for arbeidskravet, som bare er en øvelse.
+- Mye fin økonometrisk analyse. Noe kan nok tilskrives KI, men det viktigste er at dere tar til dere og forstår de argumentene/vurderingene som blir gjort.
+- Ening med den generelle konklusjonen, selv om estimatene tildels er svært forskjellig fra Fitjars så er det generelle bildet temmelig likt og gir langt på veg samme konklusjon.

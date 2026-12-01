@@ -1,7 +1,13 @@
 ---
 title: "Arbeidskrav 1 – msb104"
 subtitle: "Regresjonsanalyse av offentlig FoU i europeiske regioner"
-author: "Gruppemedlemmer"
+author: 
+  - name: "Ema Mitrovic"
+    affiliation: HVL
+  - name: "Malin Aarhus"
+    affiliation: HVL
+  - name: "Marion Faye Eriksen"
+    affiliation: HVL
 date: last-modified
 date-format: "dddd D MMM, YYYY"
 
@@ -52,7 +58,7 @@ Resultatene viser at mer utviklede regioner mottar mer oppentlige FoU-midler, s�
 
 # Systemet med NUTS regioner i EUs regional-data
 
-NUTS står for "Nomenclature of Territorial Units for Statistics" og er EUś system for å dele land inn i geografiske områder til statistiske formål. Systemet brukes av Eurostat for å organisere regional statistikk og gjøre det lettere å sammenligne blant annet økonomi, befoklning og forskningsaktivitet mellom regioner i ulike land [@OverviewNUTSNomenclature].
+NUTS står for "Nomenclature of Territorial Units for Statistics" og er EUs system for å dele land inn i geografiske områder til statistiske formål. Systemet brukes av Eurostat for å organisere regional statistikk og gjøre det lettere å sammenligne blant annet økonomi, befoklning og forskningsaktivitet mellom regioner i ulike land [@OverviewNUTSNomenclature].
 
 Inndelingen er hierarkisk og består av tre nivåer. NUTS 1 omfatter store sosioøkonomiske regioner, NUTS 2 omfatter mindre regioner som er særlig viktige for regionalpolitikk, og NUTS 3 omfatter små regioner for mer dataljerte analyser. En NUTS 1-region deles dermes inn i NUTS 2-regioner, som igjen deles inn i NUTS 3-regioner [@OverviewNUTSNomenclature].
 
@@ -209,16 +215,17 @@ topp_bunn <- regionverdier |>
 # Viser resultatene
 flextable::flextable(topp_bunn) |>
   flextable::colformat_num(j = "Verdi", digits = 2) |>
+  flextable::line_spacing(space = 0.3) |> 
   flextable::autofit()
 ```
 
 # GPD
 
-De høyeste verdiene for GDP finnes i hovedstadregioner, mens de laveste finnes i Sør-Italia, nordøstlige Romania og nordvestlige Bulgaria. Dette virkeer rimelig ut fra at hovedstadregioner ofte samler mye økonomisk aktivitet. Variabelen måler BNP per innbygger relativt til eget landsgjennomsnitt. Bratislavský kraj sin verdi på omtrent 2,39 betyr dermed at BNP per inbygger ligger rundt 139 prosent over landsgjennomsnittet. Rangeringen viser derfor ikke nødvendigvis hvilke regioner som er rikest i Europa i absolutte tall.
+De høyeste verdiene for GDP finnes i hovedstadregioner i Øst-Europa, mens de laveste finnes i Sør-Italia, nordøstlige Romania og nordvestlige Bulgaria. Dette virkeer rimelig ut fra at hovedstadregioner ofte samler mye økonomisk aktivitet. Variabelen måler BNP per innbygger relativt til eget landsgjennomsnitt. Bratislavský kraj sin verdi på omtrent 2,39 betyr dermed at BNP per inbygger ligger rundt 139 prosent over landsgjennomsnittet. Rangeringen viser derfor ikke nødvendigvis hvilke regioner som er rikest i Europa i absolutte tall.
 
 ## Manuf
 
-De høyeste verdiene finnes blant annet i norditalienske regioner og Sluttgart, mens de laveste finnes i mindre by-, øy-, og fjellregioner. Rangeringen kan virke rimelig, men verdiene samsvarer ikke uten videre med artikkelens definisjon av Manuf som prosentandelen sysselsatte innen industriproduskjon. Lombardia har et gjennomsnitt på 112,4 som ikke kan være en prosentandel. Måleenheten og beregningen i datasettet bør derfor undersøkes før tallene tolkes som industriandeler.
+De høyeste verdiene finnes blant annet i norditalienske regioner og Sluttgart, mens de laveste finnes i mindre by-, øy-, og fjellregioner. Rangeringen kan virke rimelig, men verdiene samsvarer ikke uten videre med artikkelens definisjon av Manuf som prosentandelen sysselsatte innen industriproduskjon. Lombardia har et gjennomsnitt på 112,4 som ikke kan være en prosentandel. Måleenheten og beregningen i datasettet bør derfor undersøkes før tallene tolkes som industriandeler. (Riktig observert. Det var en feil i datasettet som ble rettet. Spiller ingen rolle for denne oppgaven.)
 
 ## Density
 
@@ -260,7 +267,7 @@ eu0823 <- eu0823 |>
   filter(!geo %in% c("EL42", "EL62", "ES63", "ES64", "RO22"))
 ```
 
-Det kan være fornuftlig å utelate regionene dersom de har særtrekk eller peroblemer med datakvaliteten som gjør dem lite sammenlignbare med resten av regionene. Samtidig er lave eller høye verdier ikke alene en god nok begrunnelse til å fjerne observasjoner siden de kan gjenspeile reelle regionale forskjeller. Utelatelsen reduserer også den geografiske dekningen og kan påvirke resultatet. Valget bør derfor begrunnes ut fra regionenes egenskaper og datakvalitet, og helst vurderes med å sammenligne analysen både med og uten disse regionene.
+Det kan være fornuftlig å utelate regionene dersom de har særtrekk eller problemer med datakvaliteten som gjør dem lite sammenlignbare med resten av regionene. Samtidig er lave eller høye verdier ikke alene en god nok begrunnelse til å fjerne observasjoner siden de kan gjenspeile reelle regionale forskjeller. Utelatelsen reduserer også den geografiske dekningen og kan påvirke resultatet. Valget bør derfor begrunnes ut fra regionenes egenskaper og datakvalitet, og helst vurderes med å sammenligne analysen både med og uten disse regionene.
 
 # 11) Modell 2: Regresjonsanalyse
 
@@ -321,7 +328,6 @@ m7 <- update(m6, . ~ . + edu)
 Resultatene fra de sju regresjonsmodellene er samlet i tabellen nedenfor, slik at vi kan sammenligne koeffisientenes fortegn og statistiske signifikans med @fitjar2025.
 
 ```{r}
-
 # Samler modellene i en tabell
 modelsummary::modelsummary(
   list(
@@ -336,13 +342,14 @@ modelsummary::modelsummary(
   output = "flextable"
 ) |>
   flextable::theme_booktabs() |>
+  flextable::line_spacing(space = 0.3) |> 
   flextable::autofit()
 
 ```
 
-Regresjonsresultatene viser at BNP har en positiv og signifikant sammenheng med offentlig FoU i de første modellene. I modell 1 er koeffisienten 0,857 (p \< 0,001). Når flere forklaringsvariabler inkluderes, endrer sammenhengen seg. I modell 4 er koeffisienten blirr negativ (-0,048), men er ikke lenger statistisk signifikant. I modell 7 er koeffisienten enda mer redusert til -0,757 og signifiknat på 1%-nivå. Dette viser at sammenhengen mellom BNP og offentlig FoU endrer seg når vi kontrollerer for andre regionale forhold.
+Regresjonsresultatene viser at BNP har en positiv og signifikant sammenheng med offentlig FoU i de første modellene. I modell 1 er koeffisienten 0,857 (p < 0,001). Når flere forklaringsvariabler inkluderes, endrer sammenhengen seg. I modell 4 er koeffisienten blirr negativ (-0,048), men er ikke lenger statistisk signifikant. I modell 7 er koeffisienten enda mer redusert til -0,757 og signifiknat på 1%-nivå. Dette viser at sammenhengen mellom BNP og offentlig FoU endrer seg når vi kontrollerer for andre regionale forhold.
 
-I modell 4 har privat FoU en positiv koeffisient på 0,133, som er signifikant på 10%-nivå. Hovedstadsstatus har også en positiv og signifikant sammenheng med offentlig FoU, med en koeffisient på 0,911 (p \< 0,001). I modell 7 er derimot verken privat FoU (0,018) eller hovedstadsstatus (0,043) statistisk signifikante. Utdanning har en positiv og statistisk signifikant sammenheng med offentlig FoU i modell 7, med en koeffisient på 0,089 (p \< 0,001). Industri og befolkningstetthet er ikke statistisk signifikante i den siste modellen.
+I modell 4 har privat FoU en positiv koeffisient på 0,133, som er signifikant på 10%-nivå. Hovedstadsstatus har også en positiv og signifikant sammenheng med offentlig FoU, med en koeffisient på 0,911 (p < 0,001). I modell 7 er derimot verken privat FoU (0,018) eller hovedstadsstatus (0,043) statistisk signifikante. Utdanning har en positiv og statistisk signifikant sammenheng med offentlig FoU i modell 7, med en koeffisient på 0,089 (p < 0,001). Industri og befolkningstetthet er ikke statistisk signifikante i den siste modellen.
 
 ## Sammenligning med Fitjar (2025)
 
@@ -490,13 +497,13 @@ modelsummary::modelsummary(
 
 ```
 
-Regresjonsanalysen undersøker om regioner med lavere offentlig FoU i 2009 har hatt høyere samlet vekst i perioden 2008-2023. Resultatene viser en negativ og signifikant sammenheng mellom offentlig FoU i startåret og den gjennomsnittlige veksten. I modell 1 er koeffisenten -0,011 (p \< 0,001), mens den i modell 2 er -0,016 (p \< 0,001) når vi kontrollerer for land.
+Regresjonsanalysen undersøker om regioner med lavere offentlig FoU i 2009 har hatt høyere samlet vekst i perioden 2008-2023. Resultatene viser en negativ og signifikant sammenheng mellom offentlig FoU i startåret og den gjennomsnittlige veksten. I modell 1 er koeffisenten -0,011 (p < 0,001), mens den i modell 2 er -0,016 (p < 0,001) når vi kontrollerer for land.
 
 Dette samsvarer med Fitjar (2025), som også finner negative og signifikante koeffisienter på -0,006 og -0,010. Begge analysene viser dermed at regioner med lavere offentlig FoU i utgangspunktet har hatt høyere vekst.
 
 # 15) Regresjonsanayse av vekst i privat FoU
 
-For å undersøke utviklingen i privat FoU beregner vi først den årlige veksten for hver NUTS-region. Dette gjøres ved å ta forskjellen mellom logaritmen til privat FoU i et bestemt år og året før. Vi bruker dplyr::lag( ) for å hente verdien fra tidligere år.
+For å undersøke utviklingen i privat FoU beregner vi først den årlige veksten for hver NUTS-region. Dette gjøres ved å ta forskjellen mellom logaritmen til privat FoU i et bestemt år og året før. Vi bruker `dplyr::lag( )` for å hente verdien fra tidligere år.
 
 Deretter beregner vi gjennomsnittlig årlig vekst i perioden 2010-2023. Dette gir en vekstverdi for hver region, som vi senere bruker i regresjonsanalysen.
 
